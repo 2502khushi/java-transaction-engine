@@ -80,4 +80,41 @@ public class TransactionRepository {
 
         return jdbcTemplate.update(sql, status, transactionId);
         }
+
+public java.util.List<Transaction> findAll() {
+
+    String sql = """
+            SELECT * FROM transaction_record
+            ORDER BY created_at DESC
+            LIMIT 100
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) -> {
+
+        Transaction transaction = new Transaction();
+
+        transaction.setTransactionId(
+                rs.getString("transaction_id"));
+
+        transaction.setType(
+                com.javaEng.javaEng.model.TransactionType.valueOf(
+                        rs.getString("type")));
+
+        transaction.setAmount(
+                rs.getBigDecimal("amount"));
+
+        transaction.setStatus(
+                com.javaEng.javaEng.model.TransactionStatus.valueOf(
+                        rs.getString("status")));
+
+        transaction.setSourceAccount(
+                rs.getObject("source_account", Long.class));
+
+        transaction.setDestinationAccount(
+                rs.getObject("destination_account", Long.class));
+
+        return transaction;
+        });
+        }
+
 }

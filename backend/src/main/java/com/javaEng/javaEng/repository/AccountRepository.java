@@ -81,4 +81,15 @@ public class AccountRepository {
 
         return jdbcTemplate.update(sql, amount, accountId);
     }
+
+    public java.util.List<Account> findAll() {
+
+        String sql = "SELECT * FROM account ORDER BY account_id";
+
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> mapAccount(rs)
+        );
+    }
+
 }
