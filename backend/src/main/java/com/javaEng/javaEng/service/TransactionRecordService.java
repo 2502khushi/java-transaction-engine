@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import com.javaEng.javaEng.repository.FailedTransactionRepository;
+import com.javaEng.javaEng.repository.AuditRepository;
 
 import java.math.BigDecimal;
 
@@ -14,13 +15,16 @@ public class TransactionRecordService {
 
     private final TransactionRepository transactionRepository;
     private final FailedTransactionRepository failedTransactionRepository;
+    private final AuditRepository auditRepository;
 
     public TransactionRecordService(
         TransactionRepository transactionRepository,
-        FailedTransactionRepository failedTransactionRepository) {
+        FailedTransactionRepository failedTransactionRepository,
+        AuditRepository auditRepository) {
 
     this.transactionRepository = transactionRepository;
     this.failedTransactionRepository = failedTransactionRepository;
+    this.auditRepository = auditRepository;
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -45,18 +49,11 @@ public class TransactionRecordService {
         transactionRepository.updateTransactionStatus(transactionId, "SUCCESS");
     }
 
-    // @Transactional(propagation = Propagation.REQUIRES_NEW)
-    // public void markFailure(String transactionId, String status,
-    //                        String errorCategory, String reason) {
+    
 
-    //     transactionRepository.updateTransactionStatus(transactionId, status);
-
-    //     // Failure record is inserted in the same independent transaction.
-    // }
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-public void markFailure(String transactionId, String status,
-                       String errorCategory, String reason) {
-
+    public void markFailure(String transactionId, String status,
+                       String errorCategory, String reason, long durationMs){
     transactionRepository.updateTransactionStatus(transactionId, status);
 
     failedTransactionRepository.saveFailure(
@@ -64,5 +61,14 @@ public void markFailure(String transactionId, String status,
             errorCategory,
             reason
     );
-}
+
+    auditRepository.saveAudit(
+            transactionId,
+            Thread.currentThread().getName(),
+            durationMs,
+            "FAILURE",
+            status,
+            "errorCategory=" + errorCategory + ", reason=" + reason
+    );
+    }
 }
