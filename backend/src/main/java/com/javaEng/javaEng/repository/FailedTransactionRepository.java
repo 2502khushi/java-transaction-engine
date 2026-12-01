@@ -31,4 +31,14 @@ public class FailedTransactionRepository {
                 reason
         );
     }
+    public java.util.List<java.util.Map<String, Object>> findAll() {
+
+    String sql = """
+            SELECT * FROM failed_transaction
+            ORDER BY failed_at DESC
+            LIMIT 100
+            """;
+
+    return jdbcTemplate.queryForList(sql);
+    }
 }

@@ -34,4 +34,13 @@ public class CustomerRepository {
                 customerId
         ).stream().findFirst();
     }
+    public int createCustomer(String name, String contact) {
+
+    String sql = """
+            INSERT INTO customer (name, contact)
+            VALUES (?, ?)
+            """;
+
+    return jdbcTemplate.update(sql, name, contact);
+    }
 }

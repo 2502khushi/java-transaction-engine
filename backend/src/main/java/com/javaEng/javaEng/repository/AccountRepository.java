@@ -91,5 +91,23 @@ public class AccountRepository {
                 (rs, rowNum) -> mapAccount(rs)
         );
     }
+    public int createAccount(Long customerId) {
 
+    String sql = """
+            INSERT INTO account (customer_id)
+            VALUES (?)
+            """;
+
+    return jdbcTemplate.update(sql, customerId);
+    }
+    public int updateAccountStatus(Long accountId, String status) {
+
+    String sql = """
+            UPDATE account
+            SET status = ?
+            WHERE account_id = ?
+            """;
+
+    return jdbcTemplate.update(sql, status, accountId);
+    }
 }

@@ -38,4 +38,14 @@ public class AuditRepository {
                 details
         );
     }
+    public java.util.List<java.util.Map<String, Object>> findAll() {
+
+    String sql = """
+            SELECT * FROM transaction_audit
+            ORDER BY event_timestamp DESC
+            LIMIT 100
+            """;
+
+    return jdbcTemplate.queryForList(sql);
+    }
 }
