@@ -36,7 +36,7 @@ class IdempotencyTest {
     @Test
     void duplicateTransactionMustNotDebitTwice() {
 
-        String transactionId = "DAY6-IDEMPOTENCY-" + UUID.randomUUID();
+        String transactionId = "IDEMPOTENCY-" + UUID.randomUUID();
 
         transactionService.withdraw(
                 transactionId, 3L, new BigDecimal("2000")

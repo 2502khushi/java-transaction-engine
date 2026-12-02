@@ -41,8 +41,8 @@ class TransactionConcurrencyTest {
                 ExecutorService executor = Executors.newFixedThreadPool(2);
 
         CountDownLatch startLatch = new CountDownLatch(1);
-        String transactionIdA = "DAY6-TXN-A-" + UUID.randomUUID();
-        String transactionIdB = "DAY6-TXN-B-" + UUID.randomUUID();
+        String transactionIdA = "TXN-A-" + UUID.randomUUID();
+        String transactionIdB = "TXN-B-" + UUID.randomUUID();
         
         Future<String> threadA = executor.submit(() -> {
             startLatch.await();

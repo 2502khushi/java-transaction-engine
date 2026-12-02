@@ -5,7 +5,6 @@ import com.javaEng.javaEng.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import com.javaEng.javaEng.repository.FailedTransactionRepository;
 import com.javaEng.javaEng.repository.AuditRepository;
 
 import java.math.BigDecimal;

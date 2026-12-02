@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.web.server.ResponseStatusException;
+// import org.springframework.http.HttpStatusCode;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -39,6 +41,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateKeyException.class)
         public ResponseEntity<String> handleDuplicateKey(DuplicateKeyException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body("Duplicate transaction ID. This transaction has already been processed or registered.");
+                .body("Duplicate value. A record with this value already exists.");
+        }
+        @ExceptionHandler(ResponseStatusException.class)
+        public ResponseEntity<String> handleResponseStatusException(
+                ResponseStatusException ex) {
+
+        return ResponseEntity.status(ex.getStatusCode())
+                .body(ex.getReason());
         }
 }

@@ -41,8 +41,8 @@ class ConcurrentTransferTest {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch startLatch = new CountDownLatch(1);
 
-        String transactionIdA = "DAY6-TRANSFER-A-" + UUID.randomUUID();
-        String transactionIdB = "DAY6-TRANSFER-B-" + UUID.randomUUID();
+        String transactionIdA = "TRANSFER-A-" + UUID.randomUUID();
+        String transactionIdB = "TRANSFER-B-" + UUID.randomUUID();
 
         Future<String> threadA = executor.submit(() -> {
             startLatch.await();
