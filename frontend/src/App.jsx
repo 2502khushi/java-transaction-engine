@@ -4,6 +4,9 @@ import SideBar from "./components/SideBar";
 import Dashboard from "./pages/Dashboard";
 import Accounts from "./pages/Accounts";
 import Transactions from "./pages/Transactions";
+import AuditLogs from "./pages/AuditLogs";
+import FailedTransactions from "./pages/FailedTransactions";
+import Performance from "./pages/Performance";
 import "./App.css";
 
 function App() {
@@ -21,13 +24,13 @@ function App() {
         return <Transactions/>;
 
       case "Audit Logs":
-        return <h1>Audit Logs</h1>;
+        return <AuditLogs/>;
 
       case "Failed Transactions":
-        return <h1>Failed Transactions</h1>;
+        return <FailedTransactions/>;
 
       case "Performance":
-        return <h1>Performance</h1>;
+        return <Performance/>;
 
       default:
         return <Dashboard />;

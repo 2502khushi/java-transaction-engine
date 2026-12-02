@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   LineChart,
   Line,
@@ -13,9 +13,16 @@ function Dashboard() {
   const [transactions, setTransactions] = useState(10000);
   const [workers, setWorkers] = useState(1);
   const [result, setResult] = useState(null);
-  const [benchmarkRuns, setBenchmarkRuns] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [benchmarkRuns, setBenchmarkRuns] = useState(() => {
+  const savedRuns = localStorage.getItem("benchmarkRuns");
+  return savedRuns ? JSON.parse(savedRuns) : [];
+});
+  useEffect(() => {
+  localStorage.setItem("benchmarkRuns", JSON.stringify(benchmarkRuns));
+}, [benchmarkRuns]);
 
   const runSimulation = async () => {
     if (transactions <= 0) {
