@@ -10,7 +10,10 @@ function Transactions() {
     const fetchTransactions = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/transactions"
+          "http://localhost:8080/api/transactions",
+          {
+            credentials: "include",
+          }
         );
 
         if (!response.ok) {

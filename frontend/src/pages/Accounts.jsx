@@ -10,9 +10,11 @@ function Accounts() {
     const fetchAccounts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/accounts"
+          "http://localhost:8080/api/accounts",
+          {
+            credentials: "include",
+          }
         );
-
         if (!response.ok) {
           throw new Error("Failed to fetch accounts");
         }

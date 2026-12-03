@@ -6,7 +6,9 @@ function AuditLogs() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/audit")
+    fetch("http://localhost:8080/api/audit", {
+  credentials: "include",
+})
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch audit logs");
