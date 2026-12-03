@@ -91,6 +91,37 @@ public class AccountRepository {
                 (rs, rowNum) -> mapAccount(rs)
         );
     }
+    public java.util.List<Account> findAllByCustomerId(Long customerId) {
+
+    String sql = """
+            SELECT * FROM account
+            WHERE customer_id = ?
+            ORDER BY account_id
+            """;
+
+    return jdbcTemplate.query(
+            sql,
+            (rs, rowNum) -> mapAccount(rs),
+            customerId
+    );
+}
+
+public Optional<Account> findByIdAndCustomerId(
+        Long accountId, Long customerId) {
+
+    String sql = """
+            SELECT * FROM account
+            WHERE account_id = ?
+            AND customer_id = ?
+            """;
+
+    return jdbcTemplate.query(
+            sql,
+            (rs, rowNum) -> mapAccount(rs),
+            accountId,
+            customerId
+    ).stream().findFirst();
+}
     public int createAccount(Long customerId) {
 
     String sql = """

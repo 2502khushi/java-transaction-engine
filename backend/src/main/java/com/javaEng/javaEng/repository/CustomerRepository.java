@@ -28,19 +28,70 @@ public class CustomerRepository {
                     customer.setCustomerId(rs.getLong("customer_id"));
                     customer.setName(rs.getString("name"));
                     customer.setContact(rs.getString("contact"));
+                    customer.setRole(rs.getString("role"));
+                    customer.setEnabled(rs.getBoolean("enabled"));
 
                     return customer;
                 },
                 customerId
         ).stream().findFirst();
     }
+
+    // Find customer during login
+    public Optional<Customer> findByContact(String contact) {
+
+        String sql = "SELECT * FROM customer WHERE contact = ?";
+
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+                    Customer customer = new Customer();
+
+                    customer.setCustomerId(rs.getLong("customer_id"));
+                    customer.setName(rs.getString("name"));
+                    customer.setContact(rs.getString("contact"));
+                    customer.setPassword(rs.getString("password"));
+                    customer.setRole(rs.getString("role"));
+                    customer.setEnabled(rs.getBoolean("enabled"));
+
+                    return customer;
+                },
+                contact
+        ).stream().findFirst();
+    }
+
+    // Register a new customer
+    public int registerCustomer(String name, String contact,
+                                String encodedPassword) {
+
+        String sql = """
+                INSERT INTO customer
+                (name, contact, password, role, enabled)
+                VALUES (?, ?, ?, 'CUSTOMER', TRUE)
+                """;
+
+        return jdbcTemplate.update(
+                sql, name, contact, encodedPassword
+        );
+    }
+
+    // Existing method retained temporarily
     public int createCustomer(String name, String contact) {
 
+        String sql = """
+                INSERT INTO customer (name, contact)
+                VALUES (?, ?)
+                """;
+
+        return jdbcTemplate.update(sql, name, contact);
+    }
+    public void createAdmin(String name, String contact, String encodedPassword) {
+
     String sql = """
-            INSERT INTO customer (name, contact)
-            VALUES (?, ?)
+            INSERT INTO customer (name, contact, password, role, enabled)
+            VALUES (?, ?, ?, 'ADMIN', TRUE)
             """;
 
-    return jdbcTemplate.update(sql, name, contact);
-    }
+    jdbcTemplate.update(sql, name, contact, encodedPassword);
+}
 }

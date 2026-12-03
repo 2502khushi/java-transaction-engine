@@ -8,6 +8,7 @@ import com.javaEng.javaEng.repository.AccountRepository;
 import com.javaEng.javaEng.repository.CustomerRepository;
 import com.javaEng.javaEng.repository.DatabaseTest;
 import com.javaEng.javaEng.repository.FailedTransactionRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.javaEng.javaEng.repository.TransactionRepository;
 import com.javaEng.javaEng.repository.AuditRepository;
 
-
+@PreAuthorize("hasRole('ADMIN')")
 @RestController
 public class TestController {
 

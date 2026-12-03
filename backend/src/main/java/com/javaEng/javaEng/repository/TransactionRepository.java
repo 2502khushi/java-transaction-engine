@@ -116,5 +116,44 @@ public java.util.List<Transaction> findAll() {
         return transaction;
         });
         }
+        public java.util.List<Transaction> findAllByCustomerId(Long customerId) {
 
+    String sql = """
+            SELECT DISTINCT t.*
+            FROM transaction_record t
+            WHERE EXISTS (
+                SELECT 1 FROM account a
+                WHERE a.account_id = t.source_account
+                AND a.customer_id = ?
+            )
+            OR EXISTS (
+                SELECT 1 FROM account a
+                WHERE a.account_id = t.destination_account
+                AND a.customer_id = ?
+            )
+            ORDER BY t.created_at DESC
+            LIMIT 100
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) -> {
+
+        Transaction transaction = new Transaction();
+
+        transaction.setTransactionId(rs.getString("transaction_id"));
+        transaction.setType(
+                com.javaEng.javaEng.model.TransactionType.valueOf(
+                        rs.getString("type")));
+        transaction.setAmount(rs.getBigDecimal("amount"));
+        transaction.setStatus(
+                com.javaEng.javaEng.model.TransactionStatus.valueOf(
+                        rs.getString("status")));
+        transaction.setSourceAccount(
+                rs.getObject("source_account", Long.class));
+        transaction.setDestinationAccount(
+                rs.getObject("destination_account", Long.class));
+
+        return transaction;
+
+        }, customerId, customerId);
+        }
 }

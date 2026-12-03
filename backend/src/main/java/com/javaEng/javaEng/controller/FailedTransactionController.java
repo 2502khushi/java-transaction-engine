@@ -2,6 +2,7 @@ package com.javaEng.javaEng.controller;
 
 import com.javaEng.javaEng.repository.FailedTransactionRepository;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,7 @@ public class FailedTransactionController {
             FailedTransactionRepository failedTransactionRepository) {
         this.failedTransactionRepository = failedTransactionRepository;
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<Map<String, Object>> getAllFailedTransactions() {
         return failedTransactionRepository.findAll();

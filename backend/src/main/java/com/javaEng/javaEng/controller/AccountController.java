@@ -1,10 +1,13 @@
-
 package com.javaEng.javaEng.controller;
 
 import com.javaEng.javaEng.model.Account;
+import com.javaEng.javaEng.model.Customer;
 import com.javaEng.javaEng.repository.AccountRepository;
 import com.javaEng.javaEng.repository.CustomerRepository;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -26,37 +29,44 @@ public class AccountController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public List<Account> getAllAccounts() {
         return accountRepository.findAll();
     }
 
     @PostMapping
-    public String createAccount(@RequestParam Long customerId) {
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'ADMIN')")
+    public String createAccount(Authentication authentication) {
 
-        if (customerId == null || customerId <= 0) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, "Invalid customer ID");
-        }
+        Customer customer = customerRepository
+                .findByContact(authentication.getName())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Customer not found"));
 
-        if (customerRepository.findById(customerId).isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Customer not found");
-        }
-
-        accountRepository.createAccount(customerId);
+        accountRepository.createAccount(customer.getCustomerId());
 
         return "Account created successfully";
     }
 
     @GetMapping("/{accountId}")
-    public Account getAccountById(@PathVariable Long accountId) {
+    @PreAuthorize("hasAnyRole('CUSTOMER', 'ADMIN')")
+    public Account getAccountById(
+            @PathVariable Long accountId,
+            Authentication authentication) {
 
-        return accountRepository.findById(accountId)
+        Customer customer = customerRepository
+                .findByContact(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Account not found"));
+                        HttpStatus.NOT_FOUND, "Customer not found"));
+
+        return accountRepository.findByIdAndCustomerId(
+                accountId, customer.getCustomerId()
+        ).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Account not found"));
     }
 
     @PatchMapping("/{accountId}/status")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateAccountStatus(
             @PathVariable Long accountId,
             @RequestParam String status) {
