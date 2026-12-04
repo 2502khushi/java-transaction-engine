@@ -476,3 +476,66 @@ erDiagram
         TIMESTAMP failed_at
     }
 ```
+
+## System Architecture Diagram
+
+```mermaid
+flowchart TB
+    U["User / Admin"]
+
+    subgraph FRONTEND["Frontend Layer"]
+        REACT["React.js + Vite"]
+        UI["Dashboard / Login / Transactions"]
+    end
+
+    subgraph BACKEND["Backend Layer - Spring Boot"]
+        SECURITY["Spring Security"]
+        CONTROLLER["REST Controllers"]
+        SERVICE["Transaction Service"]
+        VALIDATION["Business Validation"]
+        REPOSITORY["JdbcTemplate Repositories"]
+        EXCEPTION["Exception Handling"]
+    end
+
+    subgraph PROCESSING["Transaction Processing Layer"]
+        SIMULATOR["Transaction Simulator"]
+        EXECUTOR["Bounded ExecutorService"]
+        LOCKING["Concurrency Control"]
+        IDEMPOTENCY["Idempotency Check"]
+        AUDIT["Audit Logging"]
+    end
+
+    subgraph DATABASE["Database Layer - MySQL"]
+        CUSTOMER[("Customer")]
+        ACCOUNT[("Account")]
+        TRANSACTION[("Transaction Record")]
+        AUDITTABLE[("Transaction Audit")]
+        FAILED[("Failed Transaction")]
+    end
+
+    U --> REACT
+    REACT --> UI
+    UI --> SECURITY
+    SECURITY --> CONTROLLER
+    CONTROLLER --> SERVICE
+
+    SERVICE --> VALIDATION
+    VALIDATION --> REPOSITORY
+    REPOSITORY --> ACCOUNT
+    REPOSITORY --> TRANSACTION
+    REPOSITORY --> CUSTOMER
+
+    SERVICE --> IDEMPOTENCY
+    SERVICE --> LOCKING
+    SERVICE --> AUDIT
+
+    SIMULATOR --> EXECUTOR
+    EXECUTOR --> SERVICE
+
+    SERVICE --> EXCEPTION
+    AUDIT --> AUDITTABLE
+    EXCEPTION --> FAILED
+
+    REPOSITORY --> AUDITTABLE
+    REPOSITORY --> FAILED
+```
