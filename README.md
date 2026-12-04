@@ -408,11 +408,6 @@ All tests are designed to verify transaction integrity and reliable behavior und
 
 The composite index did not improve performance. MySQL continued using the existing status index with temporary-table aggregation and sorting.
 
-### Conclusion
-
-EXPLAIN ANALYZE helped identify expensive joins, full table scans, temporary-table aggregation and sorting operations. Rewriting account-volume reports using separate aggregations significantly reduced execution time.
-
-Execution times are specific to the test environment and dataset.
 
 
 
@@ -539,3 +534,8 @@ flowchart TB
     REPOSITORY --> AUDITTABLE
     REPOSITORY --> FAILED
 ```
+### Conclusion
+
+EXPLAIN ANALYZE helped identify expensive joins, full table scans, temporary-table aggregation and sorting operations. Rewriting account-volume reports using separate aggregations significantly reduced execution time.
+
+Execution times are specific to the test environment and dataset.
