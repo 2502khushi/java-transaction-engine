@@ -51,22 +51,23 @@ body {
 
 
 .sidebar {
-  flex: 0 0 260px;
-  width: 260px;
+  flex: 0 0 230px;
+  width: 230px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #111c3d, #172554);
-  color: #ffffff;
-  padding: 32px 18px;
-  box-shadow: 5px 0 25px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  color: #172554;
+  padding: 25px 18px;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: none;
 }
 
 .sidebar h2 {
-  font-size: 23px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  padding: 0 12px;
-  margin-bottom: 48px;
-  color: #ffffff;
+  padding: 0;
+  margin-bottom: 0;
+  color: #172554;
 }
 
 .sidebar ul {

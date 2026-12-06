@@ -1,311 +1,80 @@
-import React, { useState, useEffect } from "react";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 
-function Dashboard() {
-  const [transactions, setTransactions] = useState(10000);
-  const [workers, setWorkers] = useState(1);
-  const [result, setResult] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+import React from "react";
+import "./Dashboard.css";
 
-  const [benchmarkRuns, setBenchmarkRuns] = useState(() => {
-  const savedRuns = localStorage.getItem("benchmarkRuns");
-  return savedRuns ? JSON.parse(savedRuns) : [];
-});
-  useEffect(() => {
-  localStorage.setItem("benchmarkRuns", JSON.stringify(benchmarkRuns));
-}, [benchmarkRuns]);
-
-  const runSimulation = async () => {
-    if (transactions <= 0) {
-      setError("Transaction count must be greater than zero.");
-      return;
-    }
-
-    setLoading(true);
-    setResult(null);
-    setError("");
-
-    try {
-      const response = await fetch(
-        "http://localhost:8080/api/simulation/run",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            totalTransactions: Number(transactions),
-            workerCount: Number(workers),
-          }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      setResult(data);
-      setBenchmarkRuns((prev) => [...prev, data]);
-    } catch (err) {
-      setError(
-        err.message === "Failed to fetch"
-          ? "Unable to connect to the backend. Make sure Spring Boot is running."
-          : err.message
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const clearBenchmarks = () => {
-    setBenchmarkRuns([]);
-    setResult(null);
-    setError("");
-  };
-
-  const baselineRun = benchmarkRuns.find(
-    (run) => run.workerCount === 1
-  );
-
-  const calculateSpeedup = (run) => {
-    if (!baselineRun || baselineRun.transactionsPerSecond === 0) {
-      return "N/A";
-    }
-
-    return (
-      run.transactionsPerSecond /
-      baselineRun.transactionsPerSecond
-    ).toFixed(2) + "x";
-  };
-
+function Dashboard({ onNavigate, user }) {
   return (
     <div className="dashboard">
 
       {/* Dashboard Header */}
       <div className="dashboard-header">
-        <h1>Banking Transaction Dashboard</h1>
+        <h1 className="welcome-title">
+          Welcome, {user?.name || "User"}
+        </h1>
+
         <p>
           Monitor transactions, accounts, and system performance.
         </p>
       </div>
 
-      {/* Simulation Controls */}
-      <div className="simulation-controls">
-        <h2>Transaction Simulation</h2>
+      {/* Quick Navigation Cards */}
+      <div className="quick-navigation">
+        <h2>Quick Access</h2>
 
-        <div className="controls-grid">
+        <div className="navigation-cards">
 
-          <div className="control-group">
-            <label>Number of Transactions</label>
-
-            <input
-              type="number"
-              min="1"
-              value={transactions}
-              onChange={(e) =>
-                setTransactions(Number(e.target.value))
-              }
-              disabled={loading}
-            />
+          <div
+            className="navigation-card accounts-card"
+            onClick={() => onNavigate("Accounts")}
+          >
+            <span className="navigation-icon">💳</span>
+            <h3>Accounts</h3>
+            <p>View and manage bank accounts</p>
+            <span className="card-link">Explore →</span>
           </div>
 
-          <div className="control-group">
-            <label>Worker Count</label>
-
-            <select
-              value={workers}
-              onChange={(e) =>
-                setWorkers(Number(e.target.value))
-              }
-              disabled={loading}
-            >
-              <option value={1}>1 Worker</option>
-              <option value={5}>5 Workers</option>
-              <option value={10}>10 Workers</option>
-              <option value={20}>20 Workers</option>
-            </select>
+          <div
+            className="navigation-card transactions-card"
+            onClick={() => onNavigate("Transactions")}
+          >
+            <span className="navigation-icon">↔️</span>
+            <h3>Transactions</h3>
+            <p>View and manage transactions</p>
+            <span className="card-link">Explore →</span>
           </div>
 
-          <div className="control-group button-group">
-            <button
-              onClick={runSimulation}
-              disabled={loading}
-            >
-              {loading
-                ? "Processing Transactions..."
-                : "Run Simulation"}
-            </button>
+          <div
+            className="navigation-card audit-card"
+            onClick={() => onNavigate("Audit Logs")}
+          >
+            <span className="navigation-icon">📋</span>
+            <h3>Audit Logs</h3>
+            <p>Track transaction activities</p>
+            <span className="card-link">Explore →</span>
+          </div>
+
+          <div
+            className="navigation-card failed-card"
+            onClick={() => onNavigate("Failed Transactions")}
+          >
+            <span className="navigation-icon">⚠️</span>
+            <h3>Failed Transactions</h3>
+            <p>Review unsuccessful transactions</p>
+            <span className="card-link">Explore →</span>
+          </div>
+
+          <div
+            className="navigation-card performance-card"
+            onClick={() => onNavigate("Performance")}
+          >
+            <span className="navigation-icon">📊</span>
+            <h3>Performance</h3>
+            <p>Monitor system performance</p>
+            <span className="card-link">Explore →</span>
           </div>
 
         </div>
-
-        {loading && (
-          <p className="loading-message">
-            Simulation in progress. Please wait...
-          </p>
-        )}
-
-        {error && (
-          <p className="error-message">
-            {error}
-          </p>
-        )}
       </div>
-
-      {/* Latest Simulation Results */}
-      {result && (
-        <div className="simulation-results">
-          <h2>Simulation Results</h2>
-
-          <div className="result-cards">
-
-            <div className="result-card">
-              <h3>Total Transactions</h3>
-              <p>{result.totalTransactions}</p>
-            </div>
-
-            <div className="result-card">
-              <h3>Successful</h3>
-              <p>{result.successfulTransactions}</p>
-            </div>
-
-            <div className="result-card">
-              <h3>Failed</h3>
-              <p>{result.failedTransactions}</p>
-            </div>
-
-            <div className="result-card">
-              <h3>Workers</h3>
-              <p>{result.workerCount}</p>
-            </div>
-
-            <div className="result-card">
-              <h3>Execution Time</h3>
-              <p>
-                {(result.totalTimeMs / 1000).toFixed(2)} sec
-              </p>
-            </div>
-
-            <div className="result-card">
-              <h3>Throughput</h3>
-              <p>
-                {result.transactionsPerSecond.toFixed(2)} txn/sec
-              </p>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* Benchmark Comparison */}
-      {benchmarkRuns.length > 0 && (
-        <div className="benchmark-section">
-
-          <div className="benchmark-header">
-            <h2>Benchmark Comparison</h2>
-
-            <button
-              className="clear-button"
-              onClick={clearBenchmarks}
-              disabled={loading}
-            >
-              Clear Results
-            </button>
-          </div>
-
-          <div className="table-container">
-            <table className="benchmark-table">
-              <thead>
-                <tr>
-                  <th>Transactions</th>
-                  <th>Workers</th>
-                  <th>Time (sec)</th>
-                  <th>Throughput</th>
-                  <th>Speedup</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {benchmarkRuns.map((run, index) => (
-                  <tr key={index}>
-                    <td>{run.totalTransactions}</td>
-                    <td>{run.workerCount}</td>
-                    <td>
-                      {(run.totalTimeMs / 1000).toFixed(2)}
-                    </td>
-                    <td>
-                      {run.transactionsPerSecond.toFixed(2)} txn/sec
-                    </td>
-                    <td>{calculateSpeedup(run)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-        </div>
-      )}
-
-      {/* Throughput Chart */}
-      {benchmarkRuns.length > 0 && (
-        <div className="chart-section">
-          <h2>Throughput Comparison</h2>
-
-          <ResponsiveContainer width="100%" height={350}>
-            <LineChart
-              data={benchmarkRuns}
-              margin={{
-                top: 20,
-                right: 30,
-                left: 20,
-                bottom: 20,
-              }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-
-              <XAxis
-                dataKey="workerCount"
-                label={{
-                  value: "Workers",
-                  position: "insideBottom",
-                  offset: -10,
-                }}
-              />
-
-              <YAxis
-                label={{
-                  value: "Transactions / sec",
-                  angle: -90,
-                  position: "insideLeft",
-                }}
-              />
-
-              <Tooltip />
-
-              <Line
-                type="monotone"
-                dataKey="transactionsPerSecond"
-                name="Throughput"
-                stroke="#38bdf8"
-                strokeWidth={3}
-                dot={{ r: 5 }}
-                activeDot={{ r: 8 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-      )}
 
     </div>
   );

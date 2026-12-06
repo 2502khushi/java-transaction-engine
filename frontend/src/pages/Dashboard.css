@@ -1,0 +1,93 @@
+
+/* Dashboard Header */
+
+.dashboard-header {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.welcome-title {
+  font-size: 25px;
+  color: #172554;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.dashboard-header h2 {
+  font-size: 22px;
+  color: #172554;
+  margin-bottom: 6px;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Quick Navigation */
+
+.quick-navigation {
+  margin: 25px 0;
+}
+
+.quick-navigation h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.navigation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.navigation-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: 0.2s ease;
+  min-height: 150px;
+}
+
+.navigation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  border-color: #93c5fd;
+}
+
+.navigation-icon {
+  font-size: 24px;
+}
+
+.navigation-card h3 {
+  color: #172554;
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+
+.navigation-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card-link {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .navigation-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .navigation-cards {
+    grid-template-columns: 1fr;
+  }
+}

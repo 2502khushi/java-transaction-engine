@@ -14,7 +14,23 @@ function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activePage, setActivePage] = useState("Dashboard");
+  useEffect(() => {
+  window.history.replaceState(
+    { page: "Dashboard" },
+    "",
+    window.location.pathname
+  );
 
+  const handlePopState = (event) => {
+    setActivePage(event.state?.page || "Dashboard");
+  };
+
+  window.addEventListener("popstate", handlePopState);
+
+  return () => {
+    window.removeEventListener("popstate", handlePopState);
+  };
+}, []);
   useEffect(() => {
     fetch("http://localhost:8080/api/auth/me", {
       credentials: "include",
@@ -27,15 +43,23 @@ function App() {
       .catch((error) => console.error("Session check failed:", error))
       .finally(() => setLoading(false));
   }, []);
+  const navigateToPage = (page) => {
+  window.history.pushState(
+    { page: page },
+    "",
+    window.location.pathname
+  );
 
+  setActivePage(page);
+};
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
-        return <Dashboard />;
+        return <Dashboard onNavigate={navigateToPage} user={user}/>;
       case "Accounts":
         return <Accounts />;
       case "Transactions":
-        return <Transactions />;
+        return <Transactions user={user} />;
       case "Audit Logs":
         return <AuditLogs />;
       case "Failed Transactions":
@@ -43,7 +67,7 @@ function App() {
       case "Performance":
         return <Performance />;
       default:
-        return <Dashboard />;
+        return <Dashboard onNavigate={navigateToPage} user={user} />;
     }
   };
 
@@ -59,7 +83,7 @@ function App() {
     <div className="app">
       <SideBar
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={navigateToPage}
       />
       <main className="main-content">
         {renderPage()}

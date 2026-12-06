@@ -1,35 +1,15 @@
 
 import React from "react";
-
+import "./SideBar.css"
 function SideBar({ activePage, onNavigate }) {
-  const menuItems = [
-    "Dashboard",
-    "Accounts",
-    "Transactions",
-    "Audit Logs",
-    "Failed Transactions",
-    "Performance",
-  ];
-
   return (
     <div className="sidebar">
-      <h2>BankEngine</h2>
+      <div className="sidebar-brand">
+  <h2>Finora</h2>
+</div>
 
-      <ul>
-        {menuItems.map((item) => (
-          <li
-            key={item}
-            className={activePage === item ? "active" : ""}
-            onClick={() => {
-            console.log("Clicked:", item);
-            onNavigate(item);
-          }}
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
+     </div>
+    
   );
 }
 
