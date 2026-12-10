@@ -91,3 +91,204 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Modern Customer Transaction Form */
+
+.transaction-page .transaction-card {
+  width: 100%;
+  max-width: 620px;
+  box-sizing: border-box;
+  margin: 28px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+}
+
+.transaction-page .transaction-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.transaction-page .transaction-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.transaction-page .deposit-icon {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.transaction-page .transaction-card-heading h2 {
+  margin: 0 0 6px;
+  color: #172554;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.transaction-page .transaction-card-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.transaction-page .transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.transaction-page .transaction-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+}
+
+.transaction-page .transaction-field label {
+  display: block;
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.transaction-page .transaction-field input,
+.transaction-page .transaction-field select {
+  display: block;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+}
+
+.transaction-page .transaction-field input:focus,
+.transaction-page .transaction-field select:focus {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+.transaction-page .transaction-submit {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 4px 0 0;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  color: #ffffff !important;
+  background: #15803d !important;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.transaction-page .transaction-submit:hover {
+  background: #166534 !important;
+}
+
+.transaction-page .transaction-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.transaction-page .transaction-success,
+.transaction-page .transaction-error {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.transaction-page .transaction-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.transaction-page .transaction-error {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+@media (max-width: 600px) {
+  .transaction-page .transaction-card {
+    padding: 22px 18px;
+    margin: 20px auto;
+  }
+
+  .transaction-page .transaction-card-heading {
+    align-items: flex-start;
+  }
+}
+
+/* Withdrawal Theme */
+
+.transaction-page .withdraw-icon {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.transaction-page .withdraw-button {
+  background: #dc2626 !important;
+}
+
+.transaction-page .withdraw-button:hover {
+  background: #b91c1c !important;
+}
+
+.transaction-page .withdraw-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Transfer Theme */
+
+.transaction-page .transfer-icon {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+.transaction-page .transfer-button {
+  background: #2563eb !important;
+}
+
+.transaction-page .transfer-button:hover {
+  background: #1d4ed8 !important;
+}
+
+.transaction-page .transfer-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.transaction-page .transaction-hint {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
