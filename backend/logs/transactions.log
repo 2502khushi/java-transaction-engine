@@ -43845,3 +43845,10 @@ audit_id | transaction_id | event_timestamp | thread_name | duration_ms | operat
 594910    | SIM-d0d4e547-f0a8-4c8b-8653-79d6723ca34f | 2026-12-03 15:20:08.0   | pool-2-thread-1           | 37          | DEPOSIT      | SUCCESS   | Deposit completed successfully
 594911    | SIM-dcf84259-694d-49b1-80f9-bac363bd4a7d | 2026-12-03 15:20:08.0   | pool-2-thread-3           | 3           | WITHDRAWAL   | SUCCESS   | Withdrawal completed successfully
 594912    | SIM-6eb80350-5aa3-4ff9-8202-d305aa4de398 | 2026-12-03 15:20:08.0   | pool-2-thread-5           | 5           | WITHDRAWAL   | SUCCESS   | Withdrawal completed successfully
+594914    | DEP-ca53917b-0de9-43fd-9a08-beda523f8f79 | 2026-12-07 10:16:48.0   | http-nio-8080-exec-3      | 19          | DEPOSIT      | SUCCESS   | Deposit completed successfully
+594915    | WTH-cdff951e-35cf-4825-9c6f-5ad08537fc87 | 2026-12-07 10:34:07.0   | http-nio-8080-exec-7      | 16          | WITHDRAWAL   | SUCCESS   | Withdrawal completed successfully
+594916    | DEP-ded72112-3cfd-48c5-8a71-469a3c4f4e56 | 2026-12-07 11:06:43.0   | http-nio-8080-exec-7      | 18          | DEPOSIT      | SUCCESS   | Deposit completed successfully
+594917    | TRF-910884b2-0971-4dea-820f-cac9f5c31c10 | 2026-12-07 11:07:36.0   | http-nio-8080-exec-4      | 16          | TRANSFER     | SUCCESS   | Transfer completed successfully
+594918    | DEP-c4c45c91-5d3b-45e2-9fe5-562ceb3c4cf0 | 2026-12-07 14:15:45.0   | http-nio-8080-exec-5      | 10          | DEPOSIT      | SUCCESS   | Deposit completed successfully
+594919    | DEP-6a4aa665-438e-46c7-98f9-f599fcd4338c | 2026-12-07 14:24:14.0   | http-nio-8080-exec-10     | 15          | DEPOSIT      | SUCCESS   | Deposit completed successfully
+594920    | TRF-a2084a03-5b52-4d39-b705-0d2f31237b61 | 2026-12-07 14:34:11.0   | http-nio-8080-exec-1      | 12          | TRANSFER     | SUCCESS   | Transfer completed successfully

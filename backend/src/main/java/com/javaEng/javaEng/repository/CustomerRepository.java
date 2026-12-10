@@ -94,4 +94,25 @@ public class CustomerRepository {
 
     jdbcTemplate.update(sql, name, contact, encodedPassword);
 }
+public java.util.List<Customer> findAllCustomers() {
+
+    String sql = """
+            SELECT customer_id, name, contact, role, enabled
+            FROM customer
+            WHERE role = 'CUSTOMER'
+            ORDER BY customer_id DESC
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) -> {
+        Customer customer = new Customer();
+
+        customer.setCustomerId(rs.getLong("customer_id"));
+        customer.setName(rs.getString("name"));
+        customer.setContact(rs.getString("contact"));
+        customer.setRole(rs.getString("role"));
+        customer.setEnabled(rs.getBoolean("enabled"));
+
+        return customer;
+    });
+}
 }

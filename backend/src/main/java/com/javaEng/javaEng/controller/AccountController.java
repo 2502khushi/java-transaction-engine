@@ -87,4 +87,19 @@ public class AccountController {
 
         return "Account status updated successfully";
     }
+
+@GetMapping("/my")
+@PreAuthorize("hasRole('CUSTOMER')")
+public List<Account> getMyAccounts(Authentication authentication) {
+
+    Customer customer = customerRepository
+            .findByContact(authentication.getName())
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Customer not found"));
+
+    return accountRepository.findAllByCustomerId(
+            customer.getCustomerId()
+    );
+}
+
 }
